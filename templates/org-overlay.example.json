@@ -1,0 +1,7 @@
+{
+  "SERVICE_NAME": "my-service",
+  "ORG_ALERT_CHANNEL": "#ops-alerts",
+  "CI_RUNNER": "ubuntu-latest",
+  "OWNER_TEAM": "platform",
+  "ROLLBACK_COMMAND": "git revert --no-edit HEAD"
+}

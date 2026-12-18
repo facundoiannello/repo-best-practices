@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "{{SERVICE_NAME}}",
+  "version": "1.0.0",
+  "skills": [],
+  "mcp_servers": [],
+  "evals": {
+    "suite_path": "evals/suite.json",
+    "human_gated": true,
+    "min_pass_rate": 0.95
+  }
+}
