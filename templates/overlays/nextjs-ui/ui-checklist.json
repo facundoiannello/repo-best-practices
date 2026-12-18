@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "standard": "RBP-05",
+  "service": "{{SERVICE_NAME}}",
+  "max_cls": 0,
+  "viewports": [
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "mobile", "width": 390, "height": 844 }
+  ],
+  "themes": ["light", "dark"],
+  "worst_case_states": [
+    "empty_0_rows",
+    "single_1_row",
+    "dense_200_plus_rows",
+    "extreme_90_char_strings",
+    "active_degraded_alert_region"
+  ],
+  "preview_required": true
+}
