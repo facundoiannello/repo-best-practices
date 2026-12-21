@@ -39,6 +39,7 @@ for (const rel of [".claude/settings.json", "alerts/catalog.json", "registry/fai
 const optionalScripts = [
   ["UI anti-slop check", "scripts/check-ui.mjs"],
   ["Agent surface sync check", "scripts/check-agent-surface.mjs"],
+  ["LAYER-3 docs check", "scripts/check-docs.mjs"],
   ["Alert self-test dry run", "scripts/alert-self-test.mjs", "--dry-run"],
 ];
 

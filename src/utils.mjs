@@ -20,8 +20,11 @@ export function normalizeStacks(stackArg) {
     ui: "nextjs-ui",
     agent: "agent-surface",
     python: "python-data",
+    documents: "docs",
+    layer3: "docs",
+    "layer-3": "docs",
   };
-  const valid = new Set(["base", "nextjs-ui", "agent-surface", "python-data", "alerts", "all"]);
+  const valid = new Set(["base", "nextjs-ui", "agent-surface", "python-data", "docs", "alerts", "all"]);
   if (!stackArg) return ["base"];
   const raw = String(stackArg)
     .split(",")
@@ -30,13 +33,13 @@ export function normalizeStacks(stackArg) {
     .map((s) => aliases[s] || s);
 
   if (raw.includes("all")) {
-    return ["base", "nextjs-ui", "agent-surface", "python-data"];
+    return ["base", "nextjs-ui", "agent-surface", "python-data", "docs"];
   }
 
   for (const s of raw) {
     if (!valid.has(s)) {
       throw new Error(
-        `Unknown stack "${s}". Valid stacks: base, nextjs-ui (alias: web-ui), agent-surface, python-data, all.`
+        `Unknown stack "${s}". Valid stacks: base, nextjs-ui (alias: web-ui), agent-surface, python-data, docs, all.`
       );
     }
   }

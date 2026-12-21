@@ -1,10 +1,10 @@
 # repo-best-practices
 
-Portable, machine-verifiable engineering standards (`RBP-01` through `RBP-09`), modular AI agent skills (`<100` lines each), copy-ready templates, and a zero-dependency Node.js CLI (`rbp`).
+Portable, machine-verifiable engineering standards (`RBP-01` through `RBP-10`), modular AI agent skills (`<100` lines each), copy-ready templates, and a zero-dependency Node.js CLI (`rbp`).
 
 ## Why This Exists
 
-Long engineering handbooks go stale and AI agents forget prose rules under context pressure. `repo-best-practices` turns core engineering invariants — CI workflow diet, fail-closed security, anti-slop UI rules, central alerting with graduated self-healing, agent surface version sync, and local resource hygiene — into executable checks, minimal skills, and deterministic repo templates.
+Long engineering handbooks go stale and AI agents forget prose rules under context pressure. `repo-best-practices` turns core engineering invariants — CI workflow diet, fail-closed security, anti-slop UI rules, central alerting with graduated self-healing, agent surface version sync, local resource hygiene, and LAYER-3 human-efficient documents — into executable checks, minimal skills, and deterministic repo templates.
 
 ## Quickstart
 
@@ -29,11 +29,13 @@ Available stacks:
 - `nextjs-ui` (alias `web-ui`) — `styles/tokens.css`, `scripts/check-ui.mjs`, `ui-checklist.json`
 - `agent-surface` — `agent-surface.json`, `scripts/check-agent-surface.mjs`
 - `python-data` — `pyproject.toml`, `scripts/check_contracts.py`
+- `docs` (aliases `layer3`, `layer-3`) — `docs/rfc-template.md`, `scripts/check-docs.mjs`
 
 ### 3. Audit Compliance (`rbp audit`)
 ```bash
 node bin/rbp.mjs audit --dir ./my-service
-node bin/rbp.mjs audit --dir ./my-service --stack base,nextjs-ui --json
+node bin/rbp.mjs audit --dir ./my-service --stack base,nextjs-ui,docs --json
+node bin/rbp.mjs audit --file ./docs/rfc.md
 ```
 
 Every failure prints a remediation-grade line:
@@ -69,24 +71,28 @@ See [templates/org-overlay.example.json](templates/org-overlay.example.json) for
 | `RBP-07` | [07-alerts-and-self-healing.md](standards/07-alerts-and-self-healing.md) | Central alert envelope, catalog-to-runbook parity, Class A/B/C autonomy, silence detection |
 | `RBP-08` | [08-security-fail-closed.md](standards/08-security-fail-closed.md) | Fail-closed auth, `gitleaks`, `.env` deny rules, least-privilege tokens |
 | `RBP-09` | [09-local-resources-and-browser.md](standards/09-local-resources-and-browser.md) | 3-tier browser hierarchy (HTTP -> Lightpanda -> shared Chrome tabs), worker caps, teardown |
+| `RBP-10` | [10-human-efficient-documents.md](standards/10-human-efficient-documents.md) | LAYER-3 scan-first docs (Layer 0 bottom line, `<=7` Layer 1 chunks, closed Layer 2 toggles, `>=80%` ASD-STE100) |
 
-## Modular Skills (`skills/`)
+## Modular Skills & Routing (`skills/`)
 
-- `skills/rbp-new-repo/SKILL.md` — Bootstrap and audit any repository
-- `skills/rbp-ui/SKILL.md` — Anti-slop UI craft and visual checks (`RBP-05`, `RBP-09`)
-- `skills/rbp-ci/SKILL.md` — CI diet, Spot runners, rollback-first releases, security (`RBP-01`, `RBP-06`, `RBP-08`, `RBP-09`)
-- `skills/rbp-alerts/SKILL.md` — Central alerting, runbooks, graduated self-healing (`RBP-07`, `RBP-04`)
-- `skills/rbp-agent-surface/SKILL.md` — `agent-surface.json`, MCP/skill version sync, evals (`RBP-02`)
+| Work Type | Skill | Standards |
+| :--- | :--- | :--- |
+| Bootstrap / audit any repository | [rbp-new-repo](skills/rbp-new-repo/SKILL.md) | `RBP-01`..`RBP-10` |
+| UI, dashboards, HTML reports, design tokens | [rbp-ui](skills/rbp-ui/SKILL.md) | `RBP-05`, `RBP-09` |
+| CI workflows, previews, releases, rollbacks, security | [rbp-ci](skills/rbp-ci/SKILL.md) | `RBP-01`, `RBP-06`, `RBP-08`, `RBP-09` |
+| Integrations, crons, webhooks, alerting, incidents | [rbp-alerts](skills/rbp-alerts/SKILL.md) | `RBP-07`, `RBP-04` |
+| MCP servers, agent skills, eval suites | [rbp-agent-surface](skills/rbp-agent-surface/SKILL.md) | `RBP-02` |
+| Scan-first RFCs, ADRs, postmortems, policies, trackers | [rbp-docs](skills/rbp-docs/SKILL.md) | `RBP-10`, `RBP-05` |
 
 ## Repository Structure
 
 ```text
 bin/rbp.mjs              Zero-dependency ESM CLI entrypoint
-src/                     CLI modules (init, audit, playbook, utils)
-standards/01..09-*.md    Canonical machine-verifiable engineering standards
+src/                     CLI modules (init, audit, docs-audit, playbook, utils)
+standards/01..10-*.md    Canonical machine-verifiable engineering standards
 skills/rbp-*/SKILL.md    Focused modular agent skill routers (<100 lines each)
 templates/base/          Base repository harness templates
-templates/overlays/      Stack overlays (nextjs-ui, agent-surface, python-data)
+templates/overlays/      Stack overlays (nextjs-ui, agent-surface, python-data, docs)
 test/                    Node built-in test suite (node --test)
 ```
 

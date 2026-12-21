@@ -38,6 +38,23 @@ function renderMarkdown(md) {
       continue;
     }
 
+    // Native <details> / <summary> progressive disclosure blocks
+    if (/^<details(?:\s[^>]*)?>$/i.test(line.trim())) {
+      html.push(line.trim());
+      i++;
+      continue;
+    }
+    if (/^<\/details>$/i.test(line.trim())) {
+      html.push("</details>");
+      i++;
+      continue;
+    }
+    if (/^<summary\b[^>]*>[\s\S]*<\/summary>$/i.test(line.trim())) {
+      html.push(line.trim());
+      i++;
+      continue;
+    }
+
     // Horizontal rule
     if (/^---+$/.test(line.trim())) {
       html.push("<hr />");
@@ -123,7 +140,8 @@ function renderMarkdown(md) {
       !/^---+$/.test(lines[i].trim()) &&
       !lines[i].trim().startsWith("|") &&
       !/^\s*-\s+/.test(lines[i]) &&
-      !/^\s*\d+\.\s+/.test(lines[i])
+      !/^\s*\d+\.\s+/.test(lines[i]) &&
+      !/^<\/?(?:details|summary)\b/i.test(lines[i].trim())
     ) {
       para.push(lines[i].trim());
       i++;
@@ -191,12 +209,17 @@ export function buildPlaybook(options = {}) {
     )
     .join("\n");
 
+  const firstId = standards[0]?.id || "RBP-01";
+  const lastId = standards[standards.length - 1]?.id || "RBP-10";
+  const firstNum = standards[0]?.file?.slice(0, 2) || "01";
+  const lastNum = standards[standards.length - 1]?.file?.slice(0, 2) || "10";
+
   const documentHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Engineering Standards Playbook (RBP-01 to RBP-09)</title>
+  <title>Engineering Standards Playbook (${escapeHtml(firstId)} to ${escapeHtml(lastId)})</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -313,6 +336,20 @@ export function buildPlaybook(options = {}) {
     }
     td { padding: 0.6rem 0.75rem; border-top: 1px solid var(--border); vertical-align: top; }
     hr { border: 0; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      margin: 0.65rem 0;
+      padding: 0 1rem;
+    }
+    details[open] { padding-bottom: 0.85rem; }
+    summary {
+      cursor: pointer;
+      padding: 0.7rem 0;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
       aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
@@ -337,7 +374,7 @@ export function buildPlaybook(options = {}) {
     <main>
       <section class="hero">
         <h1>Engineering Standards Playbook</h1>
-        <p>Generated directly from <code>standards/01-*.md</code> through <code>standards/09-*.md</code>. Every invariant below is machine-verifiable via <code>rbp audit</code>.</p>
+        <p>Generated directly from <code>standards/${escapeHtml(firstNum)}-*.md</code> through <code>standards/${escapeHtml(lastNum)}-*.md</code>. Every invariant below is machine-verifiable via <code>rbp audit</code>.</p>
       </section>
       ${sections}
     </main>

@@ -6,15 +6,15 @@ import { readPackageVersion } from "./utils.mjs";
 const HELP_TEXT = `rbp — repo-best-practices CLI (v${readPackageVersion()})
 
 Usage:
-  rbp init [--dir <path>] [--stack base,nextjs-ui,agent-surface,python-data] [--overlay <path>] [--force] [--dry-run]
-  rbp audit [--dir <path>] [--stack <stacks>] [--json]
+  rbp init [--dir <path>] [--stack base,nextjs-ui,agent-surface,python-data,docs] [--overlay <path>] [--force] [--dry-run]
+  rbp audit [--dir <path>] [--stack <stacks>] [--file <doc-path>] [--json]
   rbp build-playbook [--out <path>]
   rbp --help | -h
   rbp --version | -v
 
 Commands:
   init             Scaffold base and stack-specific templates into a repository.
-  audit            Run machine-verifiable RBP-01 through RBP-09 compliance checks.
+  audit            Run machine-verifiable RBP-01 through RBP-10 compliance checks.
   build-playbook   Generate a self-contained HTML human playbook from standards/*.md.
 `;
 

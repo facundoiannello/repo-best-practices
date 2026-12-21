@@ -23,6 +23,8 @@ jobs:
           node-version: "22"
       - name: Run test suite
         run: node --test --test-concurrency=2 test/*.test.mjs
+      - name: Self-audit RBP-10 LAYER-3 standard
+        run: node bin/rbp.mjs audit --file standards/10-human-efficient-documents.md
       - name: Build HTML playbook
         run: node bin/rbp.mjs build-playbook --out /tmp/playbook.html
       - name: Verify generated playbook exists
