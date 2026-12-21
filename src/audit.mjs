@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { runDocsChecks } from "./docs-audit.mjs";
 import { normalizeStacks, parseFrontmatter, walkFiles } from "./utils.mjs";
 
 const SECRET_PATTERNS = [
@@ -62,12 +63,14 @@ function detectStacks(rootDir, stackArg) {
   if (fs.existsSync(path.join(rootDir, "pyproject.toml"))) {
     stacks.push("python-data");
   }
+  if (fs.existsSync(path.join(rootDir, "scripts/check-docs.mjs"))) {
+    stacks.push("docs");
+  }
   return stacks;
 }
 
 export function runAudit(options = {}) {
   const rootDir = path.resolve(options.dir || process.cwd());
-  const stacks = detectStacks(rootDir, options.stack);
   const checks = [];
   const failures = [];
 
@@ -80,6 +83,24 @@ export function runAudit(options = {}) {
     checks.push({ rule, checkId, status: "fail", detail: formatted });
     failures.push({ rule, checkId, message: formatted });
   }
+
+  // Standalone single-file / docs-target mode (RBP-10)
+  if (options.file) {
+    runDocsChecks({ rootDir, fileArg: options.file, pass, fail });
+    const passedCount = checks.filter((c) => c.status === "pass").length;
+    const failedCount = failures.length;
+    return {
+      ok: failedCount === 0,
+      dir: rootDir,
+      file: path.resolve(options.file),
+      stacks: ["docs"],
+      summary: { passed: passedCount, failed: failedCount },
+      checks,
+      failures,
+    };
+  }
+
+  const stacks = detectStacks(rootDir, options.stack);
 
   // --- RBP-01: CI Workflow Diet & Spot Runners ---
   const workflowsDir = path.join(rootDir, ".github", "workflows");
@@ -764,6 +785,11 @@ export function runAudit(options = {}) {
     } else {
       pass("RBP-03", "RBP-PYb", "scripts/check_contracts.py is present.");
     }
+  }
+
+  // --- RBP-10: Human-Efficient Document Standard (LAYER-3) ---
+  if (stacks.includes("docs")) {
+    runDocsChecks({ rootDir, pass, fail });
   }
 
   const passedCount = checks.filter((c) => c.status === "pass").length;

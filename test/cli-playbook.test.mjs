@@ -27,7 +27,7 @@ test("rbp --help and --version work cleanly", () => {
   assert.match(ver.stdout.trim(), /^\d+\.\d+\.\d+$/);
 });
 
-test("rbp build-playbook generates valid self-contained HTML with all 9 RBP standards", () => {
+test("rbp build-playbook generates valid self-contained HTML with all 10 RBP standards", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rbp-playbook-test-"));
   const outPath = path.join(dir, "playbook.html");
   try {
@@ -39,14 +39,17 @@ test("rbp build-playbook generates valid self-contained HTML with all 9 RBP stan
     assert.match(html, /^<!DOCTYPE html>/);
     assert.match(html, /<th scope="col">/);
     assert.doesNotMatch(html, /&lt;\/code&gt;/);
+    assert.doesNotMatch(html, /<p>&lt;details&gt;/);
+    assert.match(html, /<details>/);
+    assert.match(html, /<summary>/);
 
     const styleMatch = html.match(/<style>([\s\S]*?)<\/style>/);
     assert.ok(styleMatch, "Playbook should include embedded <style>");
     assert.doesNotMatch(styleMatch[1], /transition\s*:\s*all/i);
     assert.doesNotMatch(styleMatch[1], /#f59e0b|#fbbf24|#d97706/i);
 
-    for (let i = 1; i <= 9; i++) {
-      const id = `RBP-0${i}`;
+    for (let i = 1; i <= 10; i++) {
+      const id = `RBP-${String(i).padStart(2, "0")}`;
       assert.ok(html.includes(id), `Playbook missing ${id}`);
     }
   } finally {

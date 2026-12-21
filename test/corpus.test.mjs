@@ -17,6 +17,7 @@ const EXPECTED_STANDARDS = [
   ["07-alerts-and-self-healing.md", "RBP-07"],
   ["08-security-fail-closed.md", "RBP-08"],
   ["09-local-resources-and-browser.md", "RBP-09"],
+  ["10-human-efficient-documents.md", "RBP-10"],
 ];
 
 const EXPECTED_SKILLS = [
@@ -25,6 +26,7 @@ const EXPECTED_SKILLS = [
   "rbp-ci",
   "rbp-alerts",
   "rbp-agent-surface",
+  "rbp-docs",
 ];
 
 // SHA-256 (16-hex) digests of normalized private/company terms so no internal
@@ -49,7 +51,7 @@ function sha16(str) {
   return crypto.createHash("sha256").update(str).digest("hex").slice(0, 16);
 }
 
-test("all 9 standards exist with valid YAML frontmatter schema", () => {
+test("all 10 standards exist with valid YAML frontmatter schema", () => {
   for (const [filename, expectedId] of EXPECTED_STANDARDS) {
     const full = path.join(REPO_ROOT, "standards", filename);
     assert.ok(fs.existsSync(full), `Missing standard ${filename}`);
@@ -64,7 +66,7 @@ test("all 9 standards exist with valid YAML frontmatter schema", () => {
   }
 });
 
-test("all 5 modular skills exist, have valid frontmatter, and are strictly under 100 lines", () => {
+test("all 6 modular skills exist, have valid frontmatter, and are strictly under 100 lines", () => {
   for (const skillName of EXPECTED_SKILLS) {
     const full = path.join(REPO_ROOT, "skills", skillName, "SKILL.md");
     assert.ok(fs.existsSync(full), `Missing skill ${skillName}/SKILL.md`);

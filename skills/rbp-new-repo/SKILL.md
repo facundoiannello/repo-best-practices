@@ -1,6 +1,6 @@
 ---
 name: rbp-new-repo
-description: Bootstrap or audit any repository against the full RBP-01 through RBP-09 engineering baseline using rbp init and rbp audit. Use when creating a new repository, onboarding an existing repo, or auditing repo hygiene.
+description: Bootstrap or audit any repository against the full RBP-01 through RBP-10 engineering baseline using rbp init and rbp audit. Use when creating a new repository, onboarding an existing repo, or auditing repo hygiene.
 metadata:
   version: "1.0.0"
 ---
@@ -15,9 +15,10 @@ Scaffold and verify the baseline engineering harness for any repository.
 - `standards/06-previews-and-rollback.md` (previews, rollback-point-first releases)
 - `standards/08-security-fail-closed.md` (fail-closed auth, gitleaks, env isolation)
 - `standards/09-local-resources-and-browser.md` (3-tier browser policy, worker caps)
+- `standards/10-human-efficient-documents.md` (LAYER-3 scan-first docs, ASD-STE100)
 
 ## Workflow
-1. Choose stacks (`base`, plus any of `nextjs-ui`, `agent-surface`, `python-data`).
+1. Choose stacks (`base`, plus any of `nextjs-ui`, `agent-surface`, `python-data`, `docs`).
 2. Preview scaffolding with a dry run:
    ```bash
    rbp init --dir . --stack base --dry-run

@@ -1,7 +1,7 @@
 {
   "name": "repo-best-practices",
   "version": "1.0.0",
-  "description": "Portable, machine-verifiable engineering standards (RBP-01..09), modular AI agent skills, copy-ready templates, and zero-dependency rbp CLI.",
+  "description": "Portable, machine-verifiable engineering standards (RBP-01..10), modular AI agent skills, copy-ready templates, and zero-dependency rbp CLI.",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -29,6 +29,7 @@
     "agent-skills",
     "ci-cd",
     "self-healing",
+    "documentation",
     "cli",
     "best-practices"
   ]

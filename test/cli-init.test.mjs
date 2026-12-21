@@ -95,7 +95,7 @@ test("rbp init supports all stacks + --overlay substitution and passes full audi
       "--dir",
       dir,
       "--stack",
-      "base,nextjs-ui,agent-surface,python-data",
+      "base,nextjs-ui,agent-surface,python-data,docs",
       "--overlay",
       overlayPath,
     ]);
@@ -117,6 +117,8 @@ test("rbp init supports all stacks + --overlay substitution and passes full audi
     assert.ok(fs.existsSync(path.join(dir, "agent-surface.json")));
     assert.ok(fs.existsSync(path.join(dir, "pyproject.toml")));
     assert.ok(fs.existsSync(path.join(dir, "scripts/check_contracts.py")));
+    assert.ok(fs.existsSync(path.join(dir, "docs/rfc-template.md")));
+    assert.ok(fs.existsSync(path.join(dir, "scripts/check-docs.mjs")));
 
     // Full multi-stack audit passes with exit 0
     const audit = runRbp([
@@ -124,7 +126,7 @@ test("rbp init supports all stacks + --overlay substitution and passes full audi
       "--dir",
       dir,
       "--stack",
-      "base,nextjs-ui,agent-surface,python-data",
+      "base,nextjs-ui,agent-surface,python-data,docs",
     ]);
     assert.equal(audit.status, 0, `Full audit failed:\n${audit.stdout}\n${audit.stderr}`);
 
